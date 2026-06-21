@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SalaryPortal | Secure Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "tertiary-container": "#663f00",
+                    "on-primary-fixed-variant": "#13512c",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffddb8",
+                    "secondary-fixed": "#acf847",
+                    "on-secondary-fixed-variant": "#304f00",
+                    "on-primary-container": "#86c495",
+                    "surface-variant": "#d3e4fe",
+                    "surface-bright": "#f8f9ff",
+                    "background": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#102000",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "primary-fixed-dim": "#96d5a4",
+                    "on-secondary-container": "#457000",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary": "#482b00",
+                    "on-primary-fixed": "#00210d",
+                    "secondary-fixed-dim": "#91db2a",
+                    "surface-container": "#e5eeff",
+                    "on-secondary": "#ffffff",
+                    "primary": "#003a1b",
+                    "on-tertiary-fixed": "#2a1700",
+                    "outline-variant": "#c0c9be",
+                    "surface-container-low": "#eff4ff",
+                    "surface-tint": "#2f6a42",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#404941",
+                    "primary-fixed": "#b2f1bf",
+                    "on-background": "#0b1c30",
+                    "secondary-container": "#acf847",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#14522d",
+                    "inverse-primary": "#96d5a4",
+                    "secondary": "#416900",
+                    "surface-dim": "#cbdbf5",
+                    "outline": "#717970",
+                    "on-tertiary-container": "#fba315",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-md": ["JetBrains Mono"],
+                    "button": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .login-card-shadow {
+            box-shadow: 0px 4px 20px rgba(20, 82, 45, 0.08);
+        }
+        .transition-standard {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-background p-4">
+<!-- Main Container -->
+<main class="relative z-10 w-full max-w-[440px]">
+<!-- Language Toggle -->
+<div class="flex justify-end mb-6">
+<button class="flex items-center gap-2 bg-surface border border-outline-variant px-4 py-2 rounded-lg hover:bg-surface-container transition-standard group" id="langToggle">
+<span class="material-symbols-outlined text-outline group-hover:text-primary-container transition-standard" data-icon="language">language</span>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary-container transition-standard uppercase tracking-wider">English</span>
+</button>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-xl login-card-shadow">
+<!-- Brand Identity -->
+<div class="flex flex-col items-center mb-8">
+<div class="mb-4">
+<img alt="SalaryPortal Logo" class="h-20 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoUIlZCu8oC6NPU8zzlnEDvQ7BHzBnS9ZJTfgUkPIFFBcbqnu8T73Mr5KWLizW_zrPe2yVeMnR2MN9BqRrq_N5tzyVMT5GZOKi2ZEIb0ECmws6kx-ow27KRYt-wt1ukW5kuHtbFoW0IQjhqBJzhUH70A-IGCknnw_yIeFJ6oYpvyLNfkFriILbP_xWwpjKSdbWp2sdBDPXphX-V6TrqHZuokrOjr1xYdetzsQLIBW9-SrEab0FxyFqbbKq05jElvEzHml4DDLSd2nl"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mt-2 text-center">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-1">Access your enterprise HR and payroll profile</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Employee Code -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-tight" for="employee-code">Employee Code</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-standard group-focus-within:text-primary-container">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary-container" data-icon="badge">badge</span>
+</div>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md outline-none transition-standard" id="employee-code" name="employee-code" placeholder="Enter code (e.g. EMP-1024)" required="" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-tight" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary-container hover:underline transition-standard" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-standard group-focus-within:text-primary-container">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary-container" data-icon="lock">lock</span>
+</div>
+<input class="w-full pl-12 pr-12 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md outline-none transition-standard" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-outline hover:text-on-surface transition-standard" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" data-icon="visibility" id="password-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login CTA -->
+<button class="w-full bg-primary-container text-on-primary font-button text-body-md py-4 rounded-xl flex items-center justify-center gap-3 hover:opacity-90 active:scale-[0.98] transition-standard shadow-sm mt-8" type="submit">
+                    Login
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Security Footer -->
+<div class="mt-8 pt-6 border-t border-outline-variant flex items-center justify-center gap-3 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[18px]" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-label-md tracking-wide">SECURE 256-BIT ENCRYPTION</span>
+</div>
+</div>
+<!-- Secondary Info Area -->
+<div class="mt-6 grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-low flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-standard">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Support</span>
+<span class="font-label-md text-[10px] text-outline uppercase tracking-widest">24/7 Desk</span>
+</div>
+</div>
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-low flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-standard">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud_download">cloud_download</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">User Manual</span>
+<span class="font-label-md text-[10px] text-outline uppercase tracking-widest">Version 4.2</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Status Indicator -->
+<div class="fixed bottom-0 left-0 p-8 pointer-events-none">
+<div class="flex items-center gap-2 opacity-50">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+<span class="font-label-md text-label-md text-on-background tracking-tighter">SERVER CLUSTER: US-EAST-1 // STATUS: ACTIVE</span>
+</div>
+</div>
+<script>
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            const icon = document.getElementById('password-toggle-icon');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                pwd.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        const langToggle = document.getElementById('langToggle');
+        let isRtl = false;
+
+        langToggle.addEventListener('click', () => {
+            isRtl = !isRtl;
+            document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+            langToggle.querySelector('span:last-child').textContent = isRtl ? 'العربية' : 'English';
+            
+            const forwardArrow = document.querySelector('[data-icon="arrow_forward"]');
+            if (isRtl) {
+                forwardArrow.classList.add('rotate-180');
+            } else {
+                forwardArrow.classList.remove('rotate-180');
+            }
+        });
+
+        const card = document.querySelector('.bg-surface-container-lowest');
+        document.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const deltaX = (clientX - centerX) / 120;
+            const deltaY = (clientY - centerY) / 120;
+            
+            card.style.transform = translate(`${deltaX}px, ${deltaY}px`);
+        });
+    </script>
+</body></html>
